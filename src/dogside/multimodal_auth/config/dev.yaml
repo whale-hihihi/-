@@ -1,0 +1,27 @@
+# 开发环境配置覆盖
+# 使用方式：APP_ENV=dev python main.py（或不设置 APP_ENV 时的默认环境）
+#
+# 仅列出与 default.yaml 不同的字段；未列出的项继承默认值。
+# UnifiedConfig 会先加载 default.yaml，再加载 dev.yaml 做深度合并。
+
+system:
+  debug: true
+
+camera:
+  # 本地开发常用 0 号 USB 摄像头
+  rgb_source: 0
+  thermal_source: -1  # -1 表示不启用 IR 通道
+
+decision:
+  # 阶段A 调参期：放宽阈值便于观察
+  theta_pass: 0.70
+  theta_alarm: 0.35
+  smooth_frames: 15
+
+blackboard:
+  # 开发期延长过期时间，便于 debug
+  expiry_sec: 60.0
+
+logging:
+  level: "DEBUG"
+  file: "logs/dev.log"

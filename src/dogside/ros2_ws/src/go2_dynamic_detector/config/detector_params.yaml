@@ -1,0 +1,25 @@
+# Parameters for the dynamic_detector_node.
+# Loaded by launch/dynamic_detector.launch.py.
+dynamic_detector_node:
+  ros__parameters:
+    # --- Background occupancy model ---
+    voxel_size: 0.05          # Voxel edge length (m).
+    warmup_frames: 30         # Frames used purely to build the background (~3 s).
+    static_threshold: 15      # Voxel occupied >= this many frames counts as static.
+
+    # --- DBSCAN clustering ---
+    cluster_eps: 0.15         # Neighbourhood radius (m).
+    cluster_min_points: 8     # Core-point minimum neighbours.
+
+    # --- Geometric cluster filters ---
+    min_cluster_points: 8     # Minimum points in a surviving cluster.
+    min_height: 0.10          # Cluster top must reach at least this Z (m).
+    max_height: 2.00          # Cluster bottom must stay below this Z (m).
+    min_size: 0.10            # Minimum bounding-box diagonal (m).
+    max_size: 2.00            # Maximum bounding-box diagonal (m).
+
+    # --- Processing / topics ---
+    process_every: 1          # Process every Nth frame (>1 throttles CPU).
+    input_topic: point_cloud2
+    dynamic_points_topic: dynamic_points
+    dynamic_clusters_topic: dynamic_clusters

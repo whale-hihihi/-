@@ -1,0 +1,30 @@
+# 测试环境配置覆盖
+# 使用方式：APP_ENV=test python main.py 或 pytest
+#
+# 目标：让单元/集成测试快速、确定性、不依赖外网模型下载。
+
+system:
+  debug: false
+
+camera:
+  # 测试用静态视频文件，避免真实摄像头
+  rgb_source: "data/test_videos/walking.mp4"
+  thermal_source: -1
+
+decision:
+  # 测试用小窗口加速
+  theta_pass: 0.75
+  theta_alarm: 0.35
+  smooth_frames: 3
+
+blackboard:
+  expiry_sec: 5.0
+
+gait:
+  # 测试不需要 30 帧完整序列
+  seq_length: 10
+  min_consensus: 0.5
+
+logging:
+  level: "WARNING"
+  file: "logs/test.log"

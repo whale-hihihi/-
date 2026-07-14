@@ -1,0 +1,48 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Displays:
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Static LiDAR
+      Enabled: true
+      Topic:
+        Depth: 5
+        Reliability Policy: Best Effort
+        Value: /point_cloud2
+      Style: Flat Squares
+      Size (m): 0.04
+      Alpha: 0.6
+      Color Transformer: AxisColor
+      Axis: Z
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Dynamic Points
+      Enabled: true
+      Topic:
+        Depth: 5
+        Reliability Policy: Best Effort
+        Value: /dynamic_points
+      Style: Spheres
+      Size (m): 0.06
+      Alpha: 1.0
+      Color Transformer: RGB8
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Dynamic Clusters
+      Enabled: true
+      Topic:
+        Depth: 5
+        Reliability Policy: Reliable
+        Value: /dynamic_clusters
+  Global Options:
+    Fixed Frame: odom
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 6
+      Pitch: 0.6
+      Yaw: 0.5

@@ -1,0 +1,7 @@
+gait_controller:
+  ros__parameters:
+    dog_ip: "192.168.123.161"
+    publish_rate_hz: 1.0
+    default_speed_level: 3
+    default_gait: "TrotRun"
+    obstacle_avoidance: true

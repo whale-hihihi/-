@@ -1,0 +1,39 @@
+# 生产环境配置覆盖
+# 使用方式：APP_ENV=prod python main.py
+#
+# 目标：在机器狗 Go2 上部署时的稳定运行参数。
+
+system:
+  debug: false
+
+camera:
+  # Go2 的 GStreamer 管道 URI（实际部署时由系统注入）
+  rgb_source: "rtsp://127.0.0.1:8554/rgb"
+  thermal_source: "rtsp://127.0.0.1:8554/thermal"
+  width: 1280
+  height: 720
+  fps: 30
+
+rgb_pipeline:
+  # 生产环境严格过滤，减少误检
+  conf_threshold: 0.55
+  high_score_threshold: 0.55
+  min_track_frames: 8
+
+decision:
+  # 生产环境使用经验证的阈值（汇合阶段对照实验后确定）
+  theta_pass: 0.75
+  theta_alarm: 0.35
+  smooth_frames: 30
+
+blackboard:
+  expiry_sec: 30.0
+
+logging:
+  level: "INFO"
+  file: "logs/prod.log"
+
+performance:
+  enable_monitoring: true
+  log_interval: 30
+  alert_threshold: 50  # 单帧延迟 > 50ms 告警

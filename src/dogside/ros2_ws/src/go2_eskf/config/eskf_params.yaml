@@ -1,0 +1,11 @@
+# ESKF multi-source fusion parameters (Phase 3)
+eskf_node:
+  ros__parameters:
+    update_rate_hz: 30
+    camera_topic: "/camera/image_raw"
+    depth_topic: "/depth/image_raw"
+    target_3d_topic: "/target_3d"
+    camera_fx: 700.0
+    camera_fy: 700.0
+    camera_cx: 320.0
+    camera_cy: 240.0

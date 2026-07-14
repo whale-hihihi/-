@@ -1,0 +1,139 @@
+version: "3.9"
+
+services:
+  # ── MySQL 8.0 ──────────────────────────────────────
+  mysql:
+    image: mysql:8.0
+    container_name: go2_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/01_schema.sql
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── MongoDB 6 ──────────────────────────────────────
+  mongodb:
+    image: mongo:6
+    container_name: go2_mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+      - ./mongodb/init.js:/docker-entrypoint-initdb.d/init.js
+    environment:
+      MONGO_INITDB_DATABASE: ${MONGO_DATABASE}
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Redis 7 ────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: go2_redis
+    restart: unless-stopped
+    command: redis-server --requirepass ${REDIS_PASSWORD:-redis_pass_2026} --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-redis_pass_2026}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── FastAPI App Server ─────────────────────────────
+  app_server:
+    build:
+      context: ../backend/app_server
+      dockerfile: ../../deploy/app_server/Dockerfile
+    container_name: go2_app_server
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - DATABASE_URL=mysql+asyncmy://${MYSQL_USER}:${MYSQL_PASSWORD}@mysql:3306/${MYSQL_DATABASE}
+      - MONGO_URI=mongodb://mongodb:27017
+      - MONGO_DATABASE=${MONGO_DATABASE}
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-redis_pass_2026}@redis:6379/0
+    ports:
+      - "8000:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ── Comm Server (WebSocket Hub) ────────────────────
+  comm_server:
+    build:
+      context: ../backend/comm_server
+      dockerfile: ../../deploy/comm_server/Dockerfile
+    container_name: go2_comm_server
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-redis_pass_2026}@redis:6379/0
+      - AI_SERVER_URL=ai_server:50051
+      - MONGO_URI=mongodb://mongodb:27017
+    ports:
+      - "8001:8001"
+    depends_on:
+      redis:
+        condition: service_healthy
+      ai_server:
+        condition: service_started
+
+  # ── AI Server (gRPC) ───────────────────────────────
+  ai_server:
+    build:
+      context: ../backend/ai_server
+      dockerfile: ../../deploy/ai_server/Dockerfile
+    container_name: go2_ai_server
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - AI_DB_URL=mysql+pymysql://${MYSQL_USER}:${MYSQL_PASSWORD}@mysql:3306/${MYSQL_DATABASE}
+    ports:
+      - "50051:50051"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  # ── Nginx Reverse Proxy ────────────────────────────
+  nginx:
+    image: nginx:alpine
+    container_name: go2_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ../frontend/dist:/usr/share/nginx/html:ro
+    depends_on:
+      - app_server
+      - comm_server
+
+volumes:
+  mysql_data:
+  mongo_data:
+  redis_data:

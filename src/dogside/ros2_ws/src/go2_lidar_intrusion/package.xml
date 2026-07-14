@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>go2_lidar_intrusion</name>
+  <version>0.1.0</version>
+  <description>LiDAR 防区入侵检测 — 入侵流水线后端：默认订阅 go2_dynamic_detector 的 /dynamic_points（背景差分后的动点），聚类+跟踪+围栏判定，发 detection 到 comm_server</description>
+  <maintainer email="dev@example.com">GO2 Patrol Team</maintainer>
+  <license>MIT</license>
+
+  <depend>rclpy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>sensor_msgs_py</depend>
+  <depend>std_msgs</depend>
+  <exec_depend>go2_dynamic_detector</exec_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

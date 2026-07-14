@@ -1,0 +1,8 @@
+# Request
+string command           # stand_up, stand_down, damp, switch_gait, set_speed, toggle_obstacle_avoidance
+string gait_mode         # StaticWalk, TrotRun, EconomicGait (for switch_gait)
+int32 speed_level        # 1-5 (for set_speed)
+---
+# Response
+bool success
+string message

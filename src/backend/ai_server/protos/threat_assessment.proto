@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package threat;
+
+// 威胁评估服务
+service ThreatAssessment {
+  // 威胁分类
+  rpc ClassifyThreat (ThreatRequest) returns (ThreatClassification);
+  // 威胁等级评估
+  rpc AssessThreatLevel (ThreatRequest) returns (ThreatLevelAssessment);
+  // 异常行为检测
+  rpc DetectAnomaly (AnomalyRequest) returns (AnomalyResponse);
+}
+
+message ThreatRequest {
+  string threat_id = 1;
+  string class_label = 2;
+  float confidence = 3;
+  double latitude = 4;
+  double longitude = 5;
+  string detected_by_dog = 6;
+  int64 detected_at_unix = 7;
+  string image_url = 8;
+}
+
+message ThreatClassification {
+  string threat_id = 1;
+  string threat_type = 2;
+  float risk_score = 3;
+  string description = 4;
+}
+
+message ThreatLevelAssessment {
+  string threat_id = 1;
+  string threat_level = 2;  // LOW, MEDIUM, HIGH, CRITICAL
+  float confidence = 3;
+  string reasoning = 4;
+  string recommended_action = 5;
+}
+
+message AnomalyRequest {
+  string dog_id = 1;
+  repeated TelemetrySample samples = 2;
+  int64 window_start_unix = 3;
+  int64 window_end_unix = 4;
+}
+
+message TelemetrySample {
+  int64 timestamp_unix = 1;
+  double latitude = 2;
+  double longitude = 3;
+  float speed_mps = 4;
+  float heading_deg = 5;
+}
+
+message AnomalyResponse {
+  string dog_id = 1;
+  bool is_anomalous = 2;
+  string anomaly_type = 3;  // loitering, intrusion, gathering
+  float anomaly_score = 4;
+  string description = 5;
+}

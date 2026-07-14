@@ -1,0 +1,12 @@
+# ── go2_target_tracker 参数文件 ──
+target_tracker_node:
+  ros__parameters:
+    # ── 前向 FOV ──
+    fov_half_angle_deg: 60.0       # 半 FOV（度），±60° = 120° 前向锥
+
+    # ── Yaw 旋转 ──
+    align_tolerance_deg: 10.0       # 对齐判定容差（度），|azimuth| < 此值认为已对齐
+    rotate_angular_speed: 0.5       # 旋转角速度 (rad/s)
+    max_rotate_duration_s: 5.0      # 最大旋转时间（秒），超时保护
+    cooldown_duration_s: 3.0        # 对齐后冷却时间（秒），避免频繁反复转身
+    min_trigger_distance_m: 0.5     # 最小触发距离（米），过滤自身附近噪点

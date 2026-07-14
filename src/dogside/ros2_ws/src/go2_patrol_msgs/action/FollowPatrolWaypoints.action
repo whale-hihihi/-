@@ -1,0 +1,17 @@
+# Goal: navigate through a sequence of waypoints
+go2_patrol_msgs/Waypoint[] waypoints
+float32 position_tolerance_m
+float32 heading_tolerance_deg
+---
+# Result: final status after all waypoints processed
+bool success
+string message
+int32 waypoints_completed
+float32 total_distance_m
+float32 elapsed_time_sec
+---
+# Feedback: current progress
+int32 current_waypoint_index
+float32 distance_to_current_m
+float32 progress
+string current_status

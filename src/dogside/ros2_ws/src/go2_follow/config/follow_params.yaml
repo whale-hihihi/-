@@ -1,0 +1,19 @@
+# Follow FSM + MPC parameters (Phase 3)
+follow_node:
+  ros__parameters:
+    # FSM
+    fov_half_angle_deg: 60.0
+    detect_timeout_s: 10.0
+    verify_timeout_s: 30.0
+    target_lost_timeout_s: 3.0
+    alarm_duration_s: 15.0
+    safe_distance_min: 2.0
+    safe_distance_max: 5.0
+    # MPC
+    mpc_horizon: 10
+    mpc_dt: 0.1
+    mpc_v_max: 1.5
+    mpc_omega_max: 1.0
+    # LED
+    led_brightness: 0.8
+    snapshot_frames_required: 30

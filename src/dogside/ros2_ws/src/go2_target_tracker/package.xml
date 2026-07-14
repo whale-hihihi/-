@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>go2_target_tracker</name>
+  <version>0.1.0</version>
+  <description>目标追踪 + Yaw 自转控制 — 从 LiDAR 动态聚类提取 3D 方位，驱动 Go2 转身对准目标，发布 /target_3d 供融合管线消费</description>
+  <maintainer email="dev@example.com">GO2 Patrol Team</maintainer>
+  <license>MIT</license>
+
+  <depend>rclpy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>go2_patrol_msgs</depend>
+  <exec_depend>go2_dynamic_detector</exec_depend>
+
+  <!-- unitree_api 提供 Request 消息类型（Sport API）；实机部署由 unitree_ros2 提供 -->
+  <exec_depend>unitree_api</exec_depend>
+  <exec_depend>unitree_go</exec_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

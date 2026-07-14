@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Node / 前端
+src/frontend/node_modules/
+src/frontend/dist/
+.vite/
+
+# ROS 构建产物
+**/build/
+**/install/
+**/log/
+
+# 模型权重（大文件，不入库；用 Git LFS 或外部存储单独管理）
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# 本地配置 / 密钥
+.env
+*.local
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store

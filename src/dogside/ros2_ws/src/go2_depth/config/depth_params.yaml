@@ -1,0 +1,7 @@
+# Depth Anything V2 parameters (Phase 3)
+depth_node:
+  ros__parameters:
+    model_path: "models/depth_anything_v2_vits.onnx"
+    backend: "onnx"           # "onnx" or "tensorrt"
+    camera_topic: "/camera/image_raw"
+    publish_rate_hz: 15.0
