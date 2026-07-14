@@ -74,7 +74,7 @@ async def main():
                     if count % 20 == 0:
                         print(f"[MOCK] #{count}: {len(detections)} objects")
                     await asyncio.sleep(interval)
-        except (ConnectionRefusedError, websockets.ConnectionClosed, OSError) as e:
+        except (websockets.ConnectionClosed, OSError) as e:
             print(f"[MOCK] Error: {e}, retry 3s...")
             await asyncio.sleep(3)
 

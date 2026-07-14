@@ -11,7 +11,7 @@ from src.core.redis import close_redis
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(_app: FastAPI):
     yield
     await close_mongo()
     await close_redis()

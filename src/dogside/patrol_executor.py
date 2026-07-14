@@ -180,7 +180,6 @@ class PatrolExecutor:
 
     def _nav2_navigate(self, wp: dict) -> bool:
         """使用 Nav2 NavigateToPose action 导航（仿真模式）。"""
-        import math
         from geometry_msgs.msg import PoseStamped
         from nav2_msgs.action import NavigateToPose
 

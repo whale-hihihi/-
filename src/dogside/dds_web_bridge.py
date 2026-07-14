@@ -305,7 +305,7 @@ async def ws_loop(node: Go2BridgeNode):
                     if t.exception():
                         print(f"[WS] Task error: {t.exception()}")
 
-        except (ConnectionRefusedError, websockets.ConnectionClosed, OSError) as e:
+        except (websockets.ConnectionClosed, OSError) as e:
             ws_connected = False
             print(f"[WS] Connection failed: {e}, retrying in 3s...")
             await asyncio.sleep(3)

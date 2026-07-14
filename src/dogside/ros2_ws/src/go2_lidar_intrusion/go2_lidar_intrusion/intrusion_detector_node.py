@@ -90,8 +90,8 @@ class LidarIntrusionNode(Node):
         t_recv = time.time()
         try:
             raw = list(read_points(msg, field_names=("x", "y", "z"), skip_nans=True))
-        except Exception as e:  # noqa: BLE001
-            self.get_logger().debug(f"read_points failed: {e}")
+        except Exception as exc:  # noqa: BLE001
+            self.get_logger().debug(f"read_points failed: {exc}")
             return
         pts = np.asarray(raw, dtype=np.float64).reshape(-1, 3)
         intrusions = self.detector.process(pts)
@@ -163,8 +163,8 @@ async def _ws_run(args: argparse.Namespace, out_q: queue.Queue, stop_evt: thread
                     await ws.send(json.dumps(msg))
                     tag = "CLEAR" if not msg["data"]["detections"] else f"{len(msg['data']['detections'])} intruder(s)"
                     print(f"[LIDAR] sent detection: {tag}")
-        except (ConnectionRefusedError, websockets.ConnectionClosed, OSError) as e:
-            print(f"[LIDAR] ws error: {e}, retry in 3s")
+        except (websockets.ConnectionClosed, OSError) as exc:
+            print(f"[LIDAR] ws error: {exc}, retry in 3s")
             await asyncio.sleep(3)
 
 

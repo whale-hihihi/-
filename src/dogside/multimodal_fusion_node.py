@@ -106,8 +106,8 @@ class MultimodalFusionNode:
                     print(f"[INFO] WhitelistMatcher 已就绪（索引目录: {WHITELIST_DATA_DIR}）")
             except Exception:
                 print("[INFO] WhitelistMatcher 已就绪（空索引，待注册白名单人员）")
-        except Exception as e:
-            print(f"[WARN] WhitelistMatcher 未就绪（{e}），best_match 置空")
+        except Exception as exc:
+            print(f"[WARN] WhitelistMatcher 未就绪（{exc}），best_match 置空")
 
     # ── ROS 初始化（实机）──
     def _init_ros(self):
@@ -117,8 +117,8 @@ class MultimodalFusionNode:
             from sensor_msgs.msg import Image  # type: ignore
             from cv_bridge import CvBridge  # type: ignore
             from unitree_go.msg import SportModeState  # type: ignore
-        except Exception as e:
-            print(f"[WARN] ROS/cv_bridge 不可用（{e}），实机话题订阅禁用；可用 --mock 联调")
+        except Exception as exc:
+            print(f"[WARN] ROS/cv_bridge 不可用（{exc}），实机话题订阅禁用；可用 --mock 联调")
             return
 
         rclpy.init(args=None)
@@ -209,8 +209,8 @@ class MultimodalFusionNode:
             h, w = rgb_crop.shape[:2]
             s_body = body_ext.process(track_id, (0, 0, w, h))
             write_feature(track_id, M_BODY, float(s_body))
-        except Exception as e:
-            print(f"[score] face/body 失败: {e}")
+        except Exception as exc:
+            print(f"[score] face/body 失败: {exc}")
 
     def _score_gait(self, track_id: str):
         """步态：序列足够长时调用 multimodal_auth gait_recognition。"""
@@ -358,8 +358,8 @@ class MultimodalFusionNode:
                     }))
                     print(f"[WS] 已连接 {self.comm_url}（dog_id={self.dog_id}, mock={self.mock}）")
                     await self._emit_loop(ws)
-            except (ConnectionRefusedError, websockets.ConnectionClosed, OSError) as e:
-                print(f"[WS] 连接失败（{e}），3s 后重试…")
+            except (websockets.ConnectionClosed, OSError) as exc:
+                print(f"[WS] 连接失败（{exc}），3s 后重试…")
                 await asyncio.sleep(3)
 
     def start(self):
@@ -379,8 +379,8 @@ class MultimodalFusionNode:
                     wl = os.path.join(_HERE, "face_body_features", "data", "face_whitelist.json")
                     self._ext = (FaceExt(model, wl, use_gpu=False), BodyExt(
                         os.path.join(_HERE, "face_body_features", "data", "body_whitelist.json")))
-                except Exception as e:
-                    print(f"[WARN] face/body 提取器初始化失败: {e}")
+                except Exception as exc:
+                    print(f"[WARN] face/body 提取器初始化失败: {exc}")
         try:
             asyncio.run(self.run())
         except KeyboardInterrupt:

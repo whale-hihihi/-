@@ -68,7 +68,7 @@ class GaitProcessor(BaseModalityProcessor):
                     conf_threshold=YOLO_SEG_CONF_THRESHOLD,
                     target_size=(SILHOUETTE_TARGET_H, SILHOUETTE_TARGET_W),
                 )
-            except (ImportError, Exception):
+            except Exception:
                 self.silhouette_extractor = None
         else:
             self.silhouette_extractor = None

@@ -102,8 +102,6 @@ class RGBPipeline:
         Returns:
             每帧的验证目标列表
         """
-        import cv2
-
         if isinstance(video_source, str):
             cap = cv2.VideoCapture(video_source)
         else:

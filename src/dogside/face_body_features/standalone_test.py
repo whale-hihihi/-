@@ -58,43 +58,42 @@ def test_face_from_photos(test_dir: str, extractor: FaceEmbeddingExtractor):
 def test_body_ratio():
     """用模拟数据测试身体比例 EMA + 比对。"""
     print("\n=== Body Ratio Test (Mock) ===")
-    from body_ratio import BodyRatioExtractor
 
     # 创建一个临时白名单
-    import tempfile, json
+    import tempfile, json, shutil
     tmpdir = tempfile.mkdtemp()
-    db_path = os.path.join(tmpdir, "body_test.json")
-    with open(db_path, "w") as f:
-        json.dump({"person_A": 2.5, "person_B": 1.8, "person_C": 3.0}, f)
+    try:
+        db_path = os.path.join(tmpdir, "body_test.json")
+        with open(db_path, "w") as f:
+            json.dump({"person_A": 2.5, "person_B": 1.8, "person_C": 3.0}, f)
 
-    extractor = BodyRatioExtractor(db_path, ema_alpha=0.1)
+        extractor = BodyRatioExtractor(db_path, ema_alpha=0.1)
 
-    # 模拟 person_A 的 bbox 序列 (height/width ≈ 2.5)
-    print("  Simulating person_A (ratio ≈ 2.5):")
-    track_id = "T-001"
-    for i in range(20):
-        # 加点噪声
-        h = 250 + np.random.randint(-10, 10)
-        w = 100 + np.random.randint(-5, 5)
-        bbox = (0, 0, w, h)
-        s_body = extractor.process(track_id, bbox)
-        if i % 5 == 0:
-            print(f"    Frame {i}: ratio={h/w:.2f} EMA→S_body={s_body:.3f}")
+        # 模拟 person_A 的 bbox 序列 (height/width ≈ 2.5)
+        print("  Simulating person_A (ratio ≈ 2.5):")
+        track_id = "T-001"
+        for i in range(20):
+            # 加点噪声
+            h = 250 + np.random.randint(-10, 10)
+            w = 100 + np.random.randint(-5, 5)
+            bbox = (0, 0, w, h)
+            s_body = extractor.process(track_id, bbox)
+            if i % 5 == 0:
+                print(f"    Frame {i}: ratio={h/w:.2f} EMA→S_body={s_body:.3f}")
 
-    # 模拟 person_B 的 bbox 序列 (height/width ≈ 1.8)
-    print("  Simulating person_B (ratio ≈ 1.8):")
-    extractor.reset_track(track_id)
-    for i in range(20):
-        h = 180 + np.random.randint(-10, 10)
-        w = 100 + np.random.randint(-5, 5)
-        bbox = (0, 0, w, h)
-        s_body = extractor.process(track_id, bbox)
-        if i % 5 == 0:
-            print(f"    Frame {i}: ratio={h/w:.2f} EMA→S_body={s_body:.3f}")
-
-    # 清理
-    os.unlink(db_path)
-    os.rmdir(tmpdir)
+        # 模拟 person_B 的 bbox 序列 (height/width ≈ 1.8)
+        print("  Simulating person_B (ratio ≈ 1.8):")
+        extractor.reset_track(track_id)
+        for i in range(20):
+            h = 180 + np.random.randint(-10, 10)
+            w = 100 + np.random.randint(-5, 5)
+            bbox = (0, 0, w, h)
+            s_body = extractor.process(track_id, bbox)
+            if i % 5 == 0:
+                print(f"    Frame {i}: ratio={h/w:.2f} EMA→S_body={s_body:.3f}")
+    finally:
+        # 临时目录用毕即删，避免遗留可写共享目录中的文件
+        shutil.rmtree(tmpdir, ignore_errors=True)
 
 
 def test_camera(camera_id: int, extractor: FaceEmbeddingExtractor,

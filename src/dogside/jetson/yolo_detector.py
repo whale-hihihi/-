@@ -255,7 +255,7 @@ async def ws_sender(comm_url, dog_id, target_fps, detector):
                     elapsed = time.time() - t0
                     if elapsed < interval:
                         await asyncio.sleep(interval - elapsed)
-        except (ConnectionRefusedError, websockets.ConnectionClosed, OSError) as e:
+        except (websockets.ConnectionClosed, OSError) as e:
             print(f"[WS] Error: {e}, retry 3s...")
             await asyncio.sleep(3)
 
